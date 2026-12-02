@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyprien Bonnefille | Ingénieur CFD et génie des procédés</title>
+<link rel="canonical" href="https://cluske.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%230b4f8a%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-family=%27Georgia,serif%27 font-size=%2728%27 fill=%27white%27 text-anchor=%27middle%27%3ECB%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cluske.github.io/">
+<meta property="og:title" content="Cyprien Bonnefille, ingénieur CFD et génie des procédés">
+<meta property="og:description" content="Portfolio : simulation CFD des écoulements polyphasiques, BIO-UV Group, CEA Marcoule, Université de Porto.">
+<meta property="og:image" content="https://cluske.github.io/img/photo.jpg">
+<meta name="description" content="Portfolio de Cyprien Bonnefille, ingénieur génie chimique spécialisé en simulation CFD des écoulements polyphasiques.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE   work: calm and exact, the register of a well-made engineering report
+   IDEA    a report with a cover page (profile) and three chapters (experiences), real figures with captions
+   PICTURE the three experience cards with real photos and simulation results, then each chapter's own figures
+   COLOUR  white ground (fixed light), ink #10131a, prussian #0b4f8a, carmine #c1121f for the finding
+   TYPE    Literata display + Literata text
+   LAYOUT  cover: identity + education side by side, three cards across, software strip; chapters: header band then figure/text rows */
+:root{color-scheme:light;--bg:#ffffff;--ink:#10131a;--mut:#4b5463;--rule:#dde2e9;--pru:#0b4f8a;--car:#c1121f;--tint:#f3f7fb;--soft:#e6eff7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--pru)}
+:focus-visible{outline:3px solid var(--car);outline-offset:2px;border-radius:2px}
+.band{padding-block:clamp(26px,3.6vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding:4px max(5vw,16px);border-bottom:1px solid var(--rule);background:var(--bg)}
+.nav b{font-weight:600;margin-right:auto}
+.nav a{color:var(--ink);text-decoration:none;padding:10px 0;font-size:16px}
+.nav a:hover{color:var(--pru);text-decoration:underline}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--pru);color:var(--pru);background:var(--bg);text-decoration:none;font:600 16px/1.2 Literata,Georgia,serif;cursor:pointer}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--pru);color:#fff}
+.btn.pri:hover{background:#083d6b}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Part 1: cover */
+.cover .top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 56px;align-items:start}
+.id{display:grid;grid-template-columns:128px minmax(0,1fr);gap:24px;align-items:start}
+.photo{width:128px;height:128px;border-radius:50%;background:var(--soft);border:1px solid var(--rule);overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+h1{font-size:clamp(36px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:4px 0 8px}
+.lead{font-size:20px;line-height:1.35;margin:0 0 8px;text-wrap:balance}
+.pitch{margin:0;color:var(--mut);font-size:16px;max-width:36em}
+.links{display:flex;flex-wrap:wrap;gap:4px 18px;margin:10px 0 0;font-size:16px}
+.links a{padding:4px 0}
+.grp{font-size:17px;font-weight:600;margin:0 0 10px}
+.school{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
+.school img{max-height:44px;width:auto}
+.school p{margin:0;font-size:16px;line-height:1.4}
+.school span{display:block;color:var(--mut);font-size:15px}
+.xps{margin-top:24px}
+.cover{padding-top:clamp(20px,2.6vw,36px)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:8px;overflow:hidden;color:var(--ink);text-decoration:none;background:var(--bg)}
+.card:hover{border-color:var(--pru);box-shadow:0 0 0 1px var(--pru)}
+.card .shot{aspect-ratio:3/1;width:100%;object-fit:cover;background:var(--tint)}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.card .head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px}
+.card .head img{max-height:30px;width:auto}
+.card .head .org{font-weight:600;font-size:16px}
+.date{color:var(--mut);font-size:15px;white-space:nowrap}
+.card h3{font-size:19px;line-height:1.25;margin:6px 0 2px;font-weight:600}
+.card p{margin:0;color:var(--mut);font-size:15px;line-height:1.45}
+.card .go{margin-top:auto;padding-top:6px;color:var(--pru);font-weight:600;font-size:15px}
+.softs{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 20px}
+.softs h3{font-size:15px;font-weight:400;color:var(--mut);margin:0 0 6px}
+.soft{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.soft li{display:inline-flex;align-items:center;min-height:32px;padding:3px 10px;border:1px solid var(--rule);border-radius:6px;font-size:14px;background:var(--bg)}
+
+/* Parts 2 to 4: experiences */
+.xhead{background:var(--tint);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.xhead .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 40px;align-items:end}
+.xlogo{max-height:52px;width:auto;margin-bottom:12px}
+.xlogos{display:flex;align-items:center;gap:22px;margin-bottom:12px}
+.xlogos .xlogo{margin:0}
+.xorg{font-weight:600;font-size:22px;padding-left:22px;border-left:1px solid #b9c3cf;line-height:1.1}
+.meta{margin:0 0 6px;color:var(--mut);font-size:16px}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.12;letter-spacing:-.02em;font-weight:600;margin:0;max-width:30em;text-wrap:balance}
+.dl{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.dl small{color:var(--mut);font-size:14px}
+.blk{padding:30px 0;border-top:1px solid var(--rule)}
+.blk:first-child{border-top:0;padding-top:0}
+h3.t{font-size:24px;line-height:1.2;letter-spacing:-.01em;font-weight:600;margin:0 0 10px;text-wrap:balance}
+.intro{margin:0 0 18px;max-width:46em}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:start}
+.row.r{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+figure{margin:0}
+figure img{border:1px solid var(--rule);border-radius:4px;background:#fff;cursor:zoom-in;width:100%}
+figcaption{font-size:15px;line-height:1.45;color:var(--mut);margin-top:8px}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.qs h4{font-size:18px;margin:0 0 6px;font-weight:600}
+.qs ul,.blk ul{margin:0;padding-left:1.15em}
+.qs li,.blk li{margin:3px 0}
+.chain{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px}
+.chain li{position:relative;padding:18px 16px 18px;background:#e3edf6;border:1px solid #c6d8ea;border-radius:8px;font-size:15px;line-height:1.45;color:var(--ink)}
+.chain li:not(:last-child)::after{content:"";position:absolute;right:-23px;top:50%;margin-top:-8px;border-left:13px solid var(--pru);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.chain b{display:block;font-size:17px;margin-bottom:4px}
+.chain .on{border:3px solid var(--pru);padding:24px 14px 16px}
+.chain .on b{color:var(--pru)}
+.chain .on:not(:last-child)::after{right:-25px}
+.chain em{position:absolute;top:-13px;left:12px;background:var(--pru);color:#fff;font-style:normal;font-size:13px;font-weight:600;line-height:1;padding:6px 10px;border-radius:99px;white-space:nowrap}
+.facts{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 20px;font-size:16px;line-height:1.45}
+.facts dt{color:var(--mut)}
+.facts dd{margin:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pair img{max-height:540px;object-fit:contain}
+.nums{list-style:none;padding:0!important;margin:16px 0 0!important}
+.nums li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--rule);margin:0!important;font-size:16px;line-height:1.45}
+.nums b{font-size:22px;line-height:1.1;color:var(--car);white-space:nowrap}
+.alert{border:1.5px solid var(--car);border-radius:6px;padding:18px 20px;margin-top:22px}
+.alert h4{color:var(--car);font-size:19px;margin:0 0 6px}
+.alert p{margin:0}
+.lock{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;align-items:start;background:var(--tint);border:1px dashed #9aa6b6;border-radius:6px;padding:20px}
+.lock svg{width:44px;height:44px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lock p{margin:0;max-width:50em}
+.lock h3{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0!important;list-style:none}
+.tags li{font-size:14px;padding:2px 10px;border:1px solid var(--rule);border-radius:99px;color:var(--mut);margin:0!important}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 40px}
+.cols2 h4{font-size:18px;margin:0 0 6px}
+.back{display:inline-block;margin-top:22px;font-size:15px;padding:10px 0}
+.contact{background:var(--pru);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:10px 56px;align-items:end}
+.contact h2{color:#fff}
+.contact p{margin:8px 0 0}
+.mail{display:inline-block;font-size:clamp(22px,3.6vw,34px);font-weight:600;color:#fff;margin:0 0 14px;overflow-wrap:anywhere}
+.contact .btn{border-color:#fff;color:#fff;background:transparent}
+.contact .btn:hover{background:rgba(255,255,255,.12)}
+.contact .btn.pri{background:#fff;color:var(--pru)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+dialog{border:0;padding:0;max-width:min(96vw,1200px);max-height:94vh;background:#fff;border-radius:6px}
+dialog::backdrop{background:rgba(16,19,26,.72)}
+dialog img{max-height:84vh;width:auto;margin:auto}
+dialog form{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;border-top:1px solid var(--rule)}
+dialog p{margin:0;font-size:15px;color:var(--mut)}
+
+@media(max-width:980px){.cover .top{grid-template-columns:minmax(0,1fr)}.softs{grid-template-columns:repeat(2,minmax(0,1fr))}.softs>div:last-child{grid-column:1/-1}.chain{grid-template-columns:minmax(0,1fr);gap:32px}.chain li:not(:last-child)::after,.chain .on:not(:last-child)::after{right:auto;left:50%;top:auto;margin:0 0 0 -8px;bottom:-25px;border-left:8px solid transparent;border-right:8px solid transparent;border-top:13px solid var(--pru);border-bottom:0}}
+@media(max-width:820px){.cards{grid-template-columns:minmax(0,1fr)}.card{flex-direction:row}.card .shot{width:38%;aspect-ratio:auto;min-height:100%}.row,.row.r{grid-template-columns:minmax(0,1fr)}.xhead .wrap{grid-template-columns:minmax(0,1fr)}.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.id{grid-template-columns:88px minmax(0,1fr);gap:16px}.photo{width:88px;height:88px;font-size:28px}.school{grid-template-columns:96px minmax(0,1fr)}.card .shot{width:34%}.card p{display:none}.card h3{font-size:17px}.card .head img{max-height:24px}.softs{grid-template-columns:minmax(0,1fr)}.qs,.pair,.cols2{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr);gap:2px}.facts dd{margin-bottom:8px}.lead{font-size:18px}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <b>Cyprien Bonnefille</b>
+  <a href="#profil">Profil</a>
+  <a href="#bio-uv">BIO-UV Group</a>
+  <a href="#cea">CEA Marcoule</a>
+  <a href="#porto">Université de Porto</a>
+</nav>
+
+<header class="band cover" id="profil">
+  <div class="wrap">
+    <div class="top">
+      <div class="id">
+        <div class="photo"><img src="img/photo.jpg" alt="Cyprien Bonnefille" width="480" height="480"></div>
+        <div>
+          <h1>Cyprien Bonnefille</h1>
+          <p class="lead">Ingénieur génie chimique, spécialisé en simulation CFD des écoulements polyphasiques</p>
+          <p class="pitch">Formé au génie des procédés puis à la mécanique des fluides numérique, j’aime comprendre ce qui se passe à l’intérieur d’un équipement pour en améliorer le fonctionnement. Je cherche aujourd’hui un premier poste en simulation numérique ou en génie des procédés, et je suis disponible dès maintenant.</p>
+          <p class="links"><a href="mailto:cyprienbonnefille@gmail.com">cyprienbonnefille@gmail.com</a><a href="https://www.linkedin.com/in/c-bonnefille/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Cluske" target="_blank" rel="noopener">GitHub</a></p>
+        </div>
+      </div>
+      <div>
+        <p class="grp">Formation</p>
+        <div class="school"><img src="img/logo-ensiacet.png" alt="Toulouse INP Ensiacet" width="330" height="102"><p><b>Ingénieur en génie chimique</b><span>ENSIACET, Toulouse INP, diplômé en 2026</span></p></div>
+        <div class="school"><img src="img/logo-n7.png" alt="Toulouse INP N7" width="396" height="144"><p><b>Spécialisation mécanique des fluides et CFD</b><span>ENSEEIHT, parcours Fluide, Énergétique, Procédés</span></p></div>
+      </div>
+    </div>
+
+    <div class="xps">
+      <p class="grp">Expériences</p>
+      <div class="cards">
+        <a class="card" href="#bio-uv">
+          <img class="shot" src="img/buv-venturi.jpg" alt="Injecteur Venturi coupé en deux" width="900" height="580">
+          <div class="body">
+            <div class="head"><img src="img/logo-biouv.png" alt="BIO-UV Group" width="540" height="232"><span class="date">2026</span></div>
+            <h3>Ozonation de l’eau&nbsp;: injecteur Venturi et cuve de contact</h3>
+            <p>Stage de fin d’études. CFD Euler-Euler sous Ansys Fluent et banc d’essai.</p>
+            <span class="go">Voir l’expérience</span>
+          </div>
+        </a>
+        <a class="card" href="#cea">
+          <img class="shot" src="img/cea-fractions.jpg" alt="Champs de fraction volumique de solide et de gaz dans le dissolveur" width="852" height="776" style="object-position:50% 70%">
+          <div class="body">
+            <div class="head"><span class="org">CEA Marcoule</span><span class="date">2025–2026</span></div>
+            <h3>Dissolveur à lit fluidisé triphasique</h3>
+            <p>Bureau d’études de l’ENSEEIHT. Simulation Euler-Euler sous neptune_cfd.</p>
+            <span class="go">Voir l’expérience</span>
+          </div>
+        </a>
+        <a class="card" href="#porto">
+          <img class="shot" src="img/porto-champ-chaud.png" alt="Champs de température dans un réacteur NETmix" width="672" height="499">
+          <div class="body">
+            <div class="head"><img src="img/logo-uporto.png" alt="Université de Porto" width="237" height="57"><span class="date">2025</span></div>
+            <h3>Transferts thermiques dans des réacteurs NETmix</h3>
+            <p>Stage de recherche. Simulations Ansys Fluent sur supercalculateur.</p>
+            <span class="go">Voir l’expérience</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="softs">
+      <div><h3>Simulation</h3><ul class="soft"><li>Ansys Fluent</li><li>STAR-CCM+</li><li>neptune_cfd</li><li>OpenFOAM</li><li>COMSOL</li></ul></div>
+      <div><h3>Procédés</h3><ul class="soft"><li>ProSimPlus</li><li>Aspen HYSYS</li><li>MATLAB, Simulink</li></ul></div>
+      <div><h3>Programmation et calcul</h3><ul class="soft"><li>Python</li><li>C, C++</li><li>PyTorch</li><li>Linux, HPC</li><li>LaTeX</li></ul></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- Part 2: BIO-UV -->
+<section id="bio-uv" aria-labelledby="h-buv">
+  <div class="band xhead">
+    <div class="wrap">
+      <div>
+        <img class="xlogo" src="img/logo-biouv.png" alt="BIO-UV Group" width="540" height="232">
+        <p class="meta">Stage de fin d’études, Lunel, mars à septembre 2026</p>
+        <h2 id="h-buv">Étude expérimentale et CFD d’un injecteur Venturi et d’une cuve de contact pour la désinfection des eaux par ozonation</h2>
+      </div>
+      <div class="dl">
+        <a class="btn pri" id="pdf" href="docs/Cyprien_Bonnefille_Rapport_PFE_Extrait.pdf" target="_blank" rel="noopener" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>Extrait du rapport (PDF)</a>
+        <small id="pdfnote">Chapitre « État de l’art », 13 pages</small>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+
+      <div class="blk row">
+        <figure><img src="img/buv-venturi.jpg" alt="Injecteur Venturi coupé en deux, col visible au centre" width="900" height="580" data-z><figcaption>Injecteur Venturi en coupe. Le rétrécissement central accélère l’eau&nbsp;; la dépression créée aspire l’ozone par le piquage du haut.</figcaption></figure>
+        <div>
+          <h3 class="t">Objectifs du stage</h3>
+          <div class="qs">
+            <div>
+              <h4>Maîtriser l’injection par effet Venturi</h4>
+              <ul>
+                <li>La table de performance du constructeur est-elle fiable&nbsp;?</li>
+                <li>Quelle est l’influence de chaque paramètre&nbsp;?</li>
+                <li>Quels paramètres pilotent le rendement d’un Venturi&nbsp;?</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Maîtriser le CT dans une cuve de contact</h4>
+              <ul>
+                <li>La géométrie actuelle est-elle performante&nbsp;?</li>
+                <li>Qu’est-ce qui influence le CT&nbsp;?</li>
+                <li>Que peut-on faire pour améliorer le traitement&nbsp;?</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="blk">
+        <h3 class="t">Le procédé d’ozonation, en cinq étapes</h3>
+        <p class="intro">L’ozone (O₃) est un oxydant très puissant qui se décompose ensuite en dioxygène, sans laisser de résidu toxique. Il désinfecte l’eau des piscines, de l’aquaculture et des grands aquariums, et élimine les micropolluants des eaux usées. Mon stage portait sur deux maillons de la chaîne, encadrés ci-dessous.</p>
+        <ol class="chain">
+          <li><b>Production</b>Une décharge électrique à haute tension (effet corona) casse les molécules de O₂, qui se recombinent en O₃.</li>
+          <li class="on"><em>Mon stage</em><b>Injection</b>Un injecteur Venturi accélère l’eau dans un col&nbsp;; la dépression créée aspire l’ozone gazeux.</li>
+          <li><b>Mélange</b>Les bulles d’ozone se dissolvent dans l’eau&nbsp;: c’est le transfert de matière gaz-liquide.</li>
+          <li class="on"><em>Mon stage</em><b>Temps de contact</b>La cuve dégaze l’ozone non dissous et laisse à l’ozone dissous le temps d’agir. Le critère de désinfection est le CT, concentration × temps.</li>
+          <li><b>Destruction</b>L’ozone résiduel est détruit avant rejet, par chauffage à 350&nbsp;°C ou par catalyseur.</li>
+        </ol>
+      </div>
+
+      <div class="blk row">
+        <figure><img src="img/buv-geometrie.png" alt="Géométrie de la cuve de contact avec entrée en vitesse en bas à gauche, sortie en pression et dégazage en haut" width="396" height="549" data-z style="max-width:340px;margin-inline:auto"><figcaption>Géométrie simulée de la cuve de contact&nbsp;: entrée d’eau en bas, sortie et dégazage en haut.</figcaption></figure>
+        <div>
+          <h3 class="t">Un modèle CFD diphasique de la cuve de contact</h3>
+          <p class="intro">J’ai construit de bout en bout la simulation de la cuve sous Ansys Fluent, du maillage au post-traitement, en codant moi-même le transfert de l’ozone.</p>
+          <dl class="facts">
+            <dt>Approche</dt><dd>Euler-Euler (deux fluides), géométrie pseudo-2D, maillage hexaédrique régulier</dd>
+            <dt>Turbulence</dt><dd>Modèle k-ε, formulation dispersée</dd>
+            <dt>Forces entre phases</dt><dd>Traînée, portance, lubrification de paroi, dispersion turbulente, turbulence induite par les bulles</dd>
+            <dt>Transfert d’ozone</dt><dd>Trois scalaires codés en UDF (C)&nbsp;: ozone dissous, ozone gazeux et CT</dd>
+            <dt>Conditions aux limites</dt><dd>Entrée d’eau en vitesse, bulles de 3&nbsp;mm, dégazage en surface, sortie en pression</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="blk">
+        <h3 class="t">Structure de l’écoulement&nbsp;: le panache de bulles longe la paroi</h3>
+        <p class="intro">L’eau chargée de bulles entre en bas et remonte le long de la paroi jusqu’à la surface, où l’ozone non dissous dégaze. Ce jet entraîne le liquide dans une grande boucle de recirculation, et la sortie, placée en haut du même côté que l’entrée, en capte directement une partie.</p>
+        <div class="pair">
+          <figure><img src="img/buv-fraction-gaz.png" alt="Champ de fraction volumique d’ozone gazeux, panache le long de la paroi gauche" width="480" height="666" data-z><figcaption>Fraction volumique de gaz&nbsp;: le panache reste collé à la paroi d’entrée.</figcaption></figure>
+          <figure><img src="img/buv-vitesse-liquide.png" alt="Vecteurs vitesse du liquide formant une grande boucle de recirculation" width="600" height="666" data-z><figcaption>Vecteurs vitesse du liquide en haut de la cuve&nbsp;: une grande boucle de recirculation, et un départ direct vers la sortie en haut à gauche.</figcaption></figure>
+        </div>
+      </div>
+
+      <div class="blk">
+        <div class="row r">
+          <figure><img src="img/buv-dts.png" alt="Courbe F de distribution des temps de séjour : la courbe CFD monte à 0,53 en moins de 20 secondes" width="934" height="640" data-z><figcaption>Réponse de la cuve à un échelon de traceur (CFD), comparée au modèle de Cholette–Cloutier ajusté et à un réacteur parfaitement agité. Encadré&nbsp;: les 60 premières secondes.</figcaption></figure>
+          <div>
+            <h3 class="t">Distribution des temps de séjour&nbsp;: la moitié du débit ressort en moins de 20 secondes</h3>
+            <p>J’ai imposé numériquement un échelon de traceur à l’entrée et suivi sa concentration en sortie. La courbe F donne la fraction du débit déjà sortie à chaque instant.</p>
+            <ul class="nums">
+              <li><b>≈ 53 %</b><span>du traceur est sorti au bout de 20&nbsp;s, contre environ 4&nbsp;% pour un réacteur parfaitement agité de même volume.</span></li>
+              <li><b>α ≈ 0,50</b><span>Selon le modèle de Cholette–Cloutier ajusté, seule la moitié du débit traverse la zone agitée&nbsp;; l’autre moitié court-circuite la cuve.</span></li>
+              <li><b>β ≈ 0,96</b><span>Presque tout le volume reste actif&nbsp;: le défaut n’est pas un volume mort, c’est un court-circuit.</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="alert">
+          <h4>Un court-circuit qui pénalise la désinfection</h4>
+          <p>La moitié de l’eau traverse la cuve en quelques secondes au lieu du temps de passage prévu. Cette fraction reçoit un CT très inférieur à la valeur visée, ce qui limite directement l’efficacité du traitement.</p>
+        </div>
+      </div>
+
+      <div class="blk">
+        <div class="lock">
+          <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="19" width="28" height="20" rx="3"/><path d="M14 19v-6a8 8 0 0 1 16 0v6"/><circle cx="22" cy="28" r="2.5"/><path d="M22 30.5v3.5"/></svg>
+          <div>
+            <h3 class="t">Optimisation de la géométrie de la cuve</h3>
+            <p>Pour supprimer ce court-circuit et améliorer le procédé, j’ai mené sous Ansys Fluent une étude de la géométrie de la cuve de contact. Cette partie du travail est confidentielle.</p>
+          </div>
+        </div>
+      </div>
+
+      <ul class="tags"><li>Ansys Fluent</li><li>UDF en C</li><li>Euler-Euler</li><li>Distribution des temps de séjour</li><li>Banc d’essai</li><li>Rapport en LaTeX, félicitations du jury</li></ul>
+      <a class="back" href="#profil">Retour au profil</a>
+    </div>
+  </div>
+</section>
+
+<!-- Part 3: CEA -->
+<section id="cea" aria-labelledby="h-cea">
+  <div class="band xhead">
+    <div class="wrap">
+      <div>
+        <div class="xlogos"><img class="xlogo" src="img/logo-n7.png" alt="Toulouse INP N7" width="396" height="144"><span class="xorg">CEA Marcoule</span></div>
+        <p class="meta">Bureau d’études industriel de l’ENSEEIHT, avec le CEA Marcoule, 2025–2026</p>
+        <h2 id="h-cea">Modélisation d’un dissolveur à lit fluidisé triphasique sous neptune_cfd</h2>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <div class="blk row">
+        <figure><img src="img/cea-etat-initial.png" alt="État initial du dissolveur : lit de poudre de UO2 au fond, acide nitrique et bulles de NO au-dessus" width="472" height="715" data-z style="max-width:300px;margin-inline:auto"><figcaption>État initial simulé&nbsp;: lit de poudre de UO₂ au fond, alimenté par le bas en acide nitrique et en bulles de NO.</figcaption></figure>
+        <div>
+          <h3 class="t">Un écoulement solide, liquide et gaz couplé à une réaction</h3>
+          <p class="intro">Dans ce dissolveur, une poudre de combustible (UO₂) est fluidisée et dissoute par de l’acide nitrique. La réaction libère des bulles de monoxyde d’azote&nbsp;: les trois phases échangent de la masse en même temps qu’elles s’écoulent. Ce travail préparait une thèse.</p>
+          <div class="cols2">
+            <div><h4>Objectifs</h4><ul><li>Hydrodynamique d’un lit fluidisé triphasique</li><li>Transfert de matière dû à la réaction</li><li>Variation de l’aire interfaciale</li></ul></div>
+            <div><h4>Modèle</h4><ul><li>Euler-Euler multiphasique sous neptune_cfd</li><li>Solide et gaz&nbsp;: modèle q²–q<sub>fp</sub> de Gobin et al.</li><li>Liquide&nbsp;: modèle k-ε</li><li>Bulles sans rupture ni coalescence</li><li>Transport de l’aire interfaciale pour suivre le diamètre des particules et des bulles</li></ul></div>
+          </div>
+        </div>
+      </div>
+      <div class="blk row r">
+        <figure><img src="img/cea-fractions.jpg" alt="Champs de fraction volumique de solide et de gaz dans la colonne" width="852" height="776" data-z><figcaption>Fraction volumique de solide (gauche) et de gaz (droite) dans la colonne.</figcaption></figure>
+        <div>
+          <h3 class="t">Résultats et limites</h3>
+          <div class="cols2">
+            <div><h4>Acquis</h4><ul><li>Hydrodynamique triphasique réaliste</li><li>Transfert de matière couplé à la variation de l’aire interfaciale</li></ul></div>
+            <div><h4>Limites identifiées</h4><ul><li>Élutriation des particules, difficile à gérer en CFD</li><li>Cinétique de dissolution simplifiée</li></ul></div>
+          </div>
+          <ul class="tags" style="margin-top:18px"><li>neptune_cfd</li><li>Salome</li><li>C++</li><li>Linux</li></ul>
+        </div>
+      </div>
+      <a class="back" href="#profil">Retour au profil</a>
+    </div>
+  </div>
+</section>
+
+<!-- Part 4: Porto -->
+<section id="porto" aria-labelledby="h-porto">
+  <div class="band xhead">
+    <div class="wrap">
+      <div>
+        <img class="xlogo" src="img/logo-uporto.png" alt="Université de Porto" width="237" height="57" style="max-height:40px">
+        <p class="meta">Stage de deuxième année, Université de Porto, 2025</p>
+        <h2 id="h-porto">Transferts thermiques dans des réacteurs NETmix utilisés comme échangeur de chaleur</h2>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <div class="blk row">
+        <figure><img src="img/porto-netmix.png" alt="Réseau de chambres et canaux d’un réacteur NETmix et détail d’une chambre" width="1060" height="595" data-z><figcaption>Un réacteur NETmix est un réseau de chambres de mélange reliées par des canaux.</figcaption></figure>
+        <div>
+          <h3 class="t">Deux réacteurs NETmix couplés thermiquement</h3>
+          <p class="intro">J’ai étudié deux réacteurs NETmix fonctionnant comme un échangeur de chaleur, pour mesurer l’influence de trois paramètres sur le transfert thermique.</p>
+          <ul><li>Régime laminaire ou turbulent</li><li>Écoulement à co-courant ou à contre-courant</li><li>Deux épaisseurs de canal</li></ul>
+          <p style="margin-top:14px">Simulations Ansys Fluent en calcul parallèle sur supercalculateur, études d’indépendance au maillage et corrélation Nusselt–Reynolds confrontée aux mesures expérimentales.</p>
+        </div>
+      </div>
+      <div class="blk">
+        <h3 class="t">Évolution des champs de température</h3>
+        <p class="intro">De t = τ à t = 10 τ, pour Re = 600, à contre-courant, avec un canal de 2&nbsp;mm.</p>
+        <div class="pair">
+          <figure><img src="img/porto-champ-chaud.png" alt="Champs de température du réacteur alimenté en fluide chaud, de t = τ à t = 10 τ" width="672" height="499" data-z><figcaption>Réacteur alimenté en fluide chaud.</figcaption></figure>
+          <figure><img src="img/porto-champ-froid.png" alt="Champs de température du réacteur alimenté en fluide froid, de t = τ à t = 10 τ" width="663" height="498" data-z><figcaption>Réacteur alimenté en fluide froid.</figcaption></figure>
+        </div>
+        <ul class="tags" style="margin-top:18px"><li>Ansys Fluent</li><li>HPC</li><li>Transferts thermiques</li><li>Corrélation Nu–Re</li></ul>
+      </div>
+      <a class="back" href="#profil">Retour au profil</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Me contacter</h2>
+      <p>Je cherche un premier poste en simulation numérique, en CFD ou en modélisation des procédés.</p>
+    </div>
+    <div>
+      <a class="mail" href="mailto:cyprienbonnefille@gmail.com">cyprienbonnefille@gmail.com</a>
+      <div class="cta">
+        <button class="btn pri" id="copy" type="button">Copier l’adresse</button>
+        <a class="btn" href="https://www.linkedin.com/in/c-bonnefille/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Cluske" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<dialog id="zoom" aria-label="Figure agrandie">
+  <img id="zimg" src="" alt="">
+  <form method="dialog"><p id="zcap"></p><button class="btn" type="submit">Fermer</button></form>
+</dialog>
+
+<script>
+{
+const dlg=document.getElementById('zoom'),zi=document.getElementById('zimg'),zc=document.getElementById('zcap');
+document.querySelectorAll('img[data-z]').forEach(im=>{
+  im.tabIndex=0;im.setAttribute('role','button');
+  const open=()=>{zi.src=im.src;zi.alt=im.alt;zc.textContent=im.closest('figure')?.querySelector('figcaption')?.textContent||'';try{dlg.showModal()}catch(e){}};
+  im.addEventListener('click',open);
+  im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+const cb=document.getElementById('copy');
+cb.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('cyprienbonnefille@gmail.com');cb.textContent='Adresse copiée'}
+  catch(e){cb.textContent='Copie impossible, sélectionnez l’adresse'}
+  setTimeout(()=>{cb.textContent='Copier l’adresse'},2500);
+});
+}
+</script>
+</body>
+</html>
